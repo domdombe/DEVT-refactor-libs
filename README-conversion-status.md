@@ -1,6 +1,6 @@
 # Conversion status of the libraries
 
-Last updated: 2026-12-20 17:11:38 UTC
+Last updated: 2026-12-20 20:32:53 UTC
 
 Where each library stands in its conversion to the DEVT cmake framework, and what is left
 for the owner. The detail of each library is in its own `README-initial_findings.md`.
@@ -17,23 +17,23 @@ for the owner. The detail of each library is in its own `README-initial_findings
 ## Libraries
 
 `build.sh` columns: whether `sh ./build.sh -c clang` and `sh ./build.sh -n` (GCC) run to the
-end, as each library's own findings file records it. "(recorded)" marks a result not checked
-again since: `LIB-swfgenlib`, `LIB-swfanyoptlib` and `LIB-swfpurgelib` were converted before
-the repair phase, and their findings files still record a stop, although their libraries
-were installed and used by later conversions.
+end, as each library's own findings file records it. On 2026-12-20 every library except
+`LIBS-swffrmlib` was built again with `build.sh -c clang`, in dependency order, against the
+repaired `swfgenlib` and the current `LIB-sys` modules: all ran to the end (`LIB-swfscndirlib`
+after its F35 fix).
 
 | Repository | Converted | Clang | GCC | Open findings (decisions waiting) |
 |---|---|---|---|---|
 | `LIB-sys` (14 modules) | 2026-12-05 to 2026-12-16 | yes | yes | see each module |
-| `LIB-swfgenlib` | 2026-12-03 | stops at `lib-analyze` (recorded) | not recorded | see its findings file |
-| `LIB-swfanyoptlib` | 2026-12-03 | stops at `lib-analyze` (recorded) | not recorded | see its findings file |
+| `LIB-swfgenlib` | 2026-12-03; repaired 2026-12-20 | yes | yes | F11, F28 to F31 |
+| `LIB-swfanyoptlib` | 2026-12-03; repaired 2026-12-20 | yes | yes | F06, F17, F18 |
 | `LIB-swfquelib` | 2026-12-15 | yes | yes | none |
 | `LIB-swfmmglib` | 2026-12-15 | yes | yes | 4 Open, see its findings file |
 | `LIB-swfregexplib` | 2026-12-15 | yes | yes | none |
-| `LIB-swfpurgelib` | 2026-12-15 | stops at `lib-debug` (recorded) | not recorded | see its findings file |
+| `LIB-swfpurgelib` | 2026-12-15; repaired 2026-12-20 | yes | yes | F16, F44, F45 |
 | `LIB-uuidv4` | 2026-12-19 | yes | yes | F06, F07, F13 |
 | `LIB-swfxmlstrlib` | 2026-12-19 | yes | yes | F14, F16 |
-| `LIB-swfscndirlib` | 2026-12-19 | yes | yes | F15, F16, F17 |
+| `LIB-swfscndirlib` | 2026-12-19; F35 fixed 2026-12-20 | yes | yes | F15, F16, F17 |
 | `LIB-swfavllib` | 2026-12-19 | yes | yes | none |
 | `LIB-swfbtrlib` | 2026-12-19 | yes | yes | F03, F13 to F17 |
 | `LIB-swfenv2lib` | 2026-12-19 | yes | yes | F06, F07, F08, F09 |
