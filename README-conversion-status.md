@@ -1,6 +1,6 @@
 # Conversion status of the libraries
 
-Last updated: 2026-12-20 20:32:53 UTC
+Last updated: 2026-12-26 06:01:40 UTC
 
 Where each library stands in its conversion to the DEVT cmake framework, and what is left
 for the owner. The detail of each library is in its own `README-initial_findings.md`.
@@ -68,6 +68,7 @@ The framework fix of 2026-12-20 is installed in `/opt/devtools`: done.
 |---|---|
 | 2026-12-16 | cppcheck handles the headers of `REF_LIBS` itself: no `DEV_CPPCHECK_EXTRA_ARGS` block in the libraries |
 | 2026-12-20 | `DevSanitizers.cmake`: `-fno-sanitize=vptr` in the GCC `TSAN` profile only. It removes the race GCC's ThreadSanitizer and UBSan reported between their own runtimes; the work-around was taken out of `LIB-swfquelib`, `LIB-uuidv4`, `LIB-swfbtrlib`, `LIB-swfenv2lib` and `LIB-swfscndirlib` |
+| 2026-12-26 | The include files of the previous builds are no longer installed: `INC_DIR` and the `inc/` install rule are removed from `DevTargets.cmake` and `DevInstall.cmake`, and `$DEV_REFDIR` has no `inc/` directory. Every `inc/` of a library was moved to its `legacy/` (`legacy/<module>/inc/` for a module of `LIB-sys` or `LIBS-scram`), and the hand-written `inc/` install rules of `LIB-sys` and four of its modules were removed |
 
 ## Not verified for any library
 

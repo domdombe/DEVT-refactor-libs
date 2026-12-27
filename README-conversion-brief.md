@@ -1,6 +1,6 @@
 # Conversion brief: one library to the DEVT cmake framework
 
-Last updated: 2026-12-20 17:11:38 UTC
+Last updated: 2026-12-26 06:01:40 UTC
 
 The brief given to each conversion agent on 2026-12-19 and 2026-12-20, one agent per
 library, on top of the skill `cmake-framework-lib-conversion` (in `DEVT-skills`). It records
@@ -56,7 +56,7 @@ runs under `timeout`.
 
 ## Phase A: structure
 
-Skill Steps 2 to 6: `legacy/`, `inc/` (the `*.mk` moved from `def/`), the template files
+Skill Steps 2 to 6: `legacy/`, `legacy/inc/` (the `*.mk` and `*.cmake` moved from `def/`), the template files
 (`CMakePresets.json`, `build.sh`, `build_doc.sh`, `.editorconfig`, `.clang-tidy`, `version`
 `01.00.00`, from `DEVT-cmake-framework/to_install/lib` or a converted library), the new
 `CMakeLists.txt`, `unit_test/`, `fuzz/`, `sample/` (the former test program directory),
@@ -70,7 +70,7 @@ Decisions already taken (not asked again):
 | Version | `01.00.00` |
 | `sys2lib` | Replaced by the `LIB-sys` modules (skill `map_from-sys2lib-to-syslib`) |
 | `mmglib` users | Skill `map_from-mmglib-to-TC_MMG` |
-| `def/*.mk` | Moved to `inc/` |
+| `def/*.mk`, `def/*.cmake` | Moved to `legacy/inc/` (a module of a container: `legacy/<module>/inc/` of the root). Since 2026-12-26 there is no `inc/` directory and nothing of it is installed |
 | cppcheck | No `DEV_CPPCHECK_EXTRA_ARGS` block: the framework handles it since 2026-12-16 |
 | GCC TSan and UBSan `vptr` | No work-around in the library: the framework handles it since 2026-12-20 |
 
