@@ -1,6 +1,6 @@
 # Conversion status of the libraries
 
-Last updated: 2026-12-26 06:01:40 UTC
+Last updated: 2027-01-02 10:06:21 UTC
 
 Where each library stands in its conversion to the DEVT cmake framework, and what is left
 for the owner. The detail of each library is in its own `README-initial_findings.md`.
@@ -31,11 +31,11 @@ after its F35 fix).
 | `LIB-swfmmglib` | 2026-12-15 | yes | yes | 4 Open, see its findings file |
 | `LIB-swfregexplib` | 2026-12-15 | yes | yes | none |
 | `LIB-swfpurgelib` | 2026-12-15; repaired 2026-12-20 | yes | yes | F16, F44, F45 |
-| `LIB-uuidv4` | 2026-12-19 | yes | yes | F06, F07, F13 |
+| `LIB-uuidv4` | 2026-12-19 | yes | yes | none |
 | `LIB-swfxmlstrlib` | 2026-12-19 | yes | yes | F14, F16 |
 | `LIB-swfscndirlib` | 2026-12-19; F35 fixed 2026-12-20 | yes | yes | F15, F16, F17 |
 | `LIB-swfavllib` | 2026-12-19 | yes | yes | none |
-| `LIB-swfbtrlib` | 2026-12-19 | yes | yes | F03, F13 to F17 |
+| `LIB-swfbtrlib` | 2026-12-19 | yes | yes | **To be retired** (owner, 2027-01-02): not built or installed any more; its one caller `LIB-sillib2` is to use a `std::map`. F13 to F17 left. See its `README-refactoring.md` |
 | `LIB-swfenv2lib` | 2026-12-19 | yes | yes | F06, F07, F08, F09 |
 | `LIB-sysntwlib` | 2026-12-19 | yes | yes | F26 to F34 |
 | `LIB-swfruncmdlib` | 2026-12-19 | yes | yes | F21 to F24 |

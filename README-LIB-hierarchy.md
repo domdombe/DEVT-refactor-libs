@@ -1,6 +1,6 @@
 # Library hierarchy: dependencies between the libraries
 
-Last updated: 2026-12-20 17:11:38 UTC
+Last updated: 2027-01-02 11:34:42 UTC
 
 ## Content
 
@@ -45,8 +45,8 @@ level 0.
 
 | Level | Libraries |
 |---|---|
-| 0 | `swfanyoptlib`, `swfgenlib`, `swfossllib` (missing), `swfscramdlib`, `sysmmlib`, `sysrandlib`, `sysshmlib`, `sysstatvfslib`, `uuidv4` |
-| 1 | `swfbtrlib`, `swfmotdlib`, `swfscramclib`, `sysclistlib`, `sysenvlib`, `syserrlib`, `sysloglib`, `systmlib`, `unobf` |
+| 0 | `swfanyoptlib`, `swfgenlib`, `swfossllib` (missing), `swfscramdlib`, `sysmmlib`, `sysrandlib`, `sysshmlib`, `sysstatvfslib` |
+| 1 | `swfbtrlib`, `swfmotdlib`, `swfscramclib`, `sysclistlib`, `sysenvlib`, `syserrlib`, `sysloglib`, `systmlib`, `unobf`, `uuidv4` |
 | 2 | `sysmntlib`, `tracelib` |
 | 3 | `swfavllib`, `swfquelib`, `swfregexplib`, `swfxmlstrlib`, `sysuglib` |
 | 4 | `swfmmglib`, `sysfdlib` |
@@ -91,9 +91,10 @@ level 1   sysclistlib   <- swfgenlib sysmmlib
           swfscramclib  <- sysmmlib
           unobf         <- swfscramdlib sysmmlib
           swfmotdlib    <- swfscramdlib
+          uuidv4        <- sysrandlib                      (needed by no library)
              |
 level 0   swfgenlib  sysmmlib  sysrandlib  swfscramdlib
-          swfanyoptlib  uuidv4  sysshmlib  sysstatvfslib     (needed by no library)
+          swfanyoptlib  sysshmlib  sysstatvfslib             (needed by no library)
           swfossllib                                         (missing, see below)
              |
 base      def/global (H-global)   def/syslib (LIB-sys root)  (headers only)
@@ -108,11 +109,10 @@ base      def/global (H-global)   def/syslib (LIB-sys root)  (headers only)
 | 0 | `swfossllib` | missing | - | `swffrmlib` |
 | 0 | `swfscramdlib` | `LIBS-scram/swfscramdlib` | - | `swffrmlib`, `swfmotdlib`, `unobf` |
 | 0 | `sysmmlib` | `LIB-sys/sysmmlib` | - | `swfbtrlib`, `swfscramclib`, `sysclistlib`, `tracelib`, `unobf` |
-| 0 | `sysrandlib` | `LIB-sys/sysrandlib` | - | `sysfdlib` |
+| 0 | `sysrandlib` | `LIB-sys/sysrandlib` | - | `sysfdlib`, `uuidv4` |
 | 0 | `sysshmlib` | `LIB-sys/sysshmlib` | - | - |
 | 0 | `sysstatvfslib` | `LIB-sys/sysstatvfslib` | - | - |
-| 0 | `uuidv4` | `LIB-uuidv4` | - | - |
-| 1 | `swfbtrlib` | `LIB-swfbtrlib` | `sysmmlib` | - |
+| 1 | `swfbtrlib` | `LIB-swfbtrlib` | `sysmmlib` | - (`LIB-sillib2`, not converted, includes it). **To be retired** (owner, 2027-01-02): not built or installed any more |
 | 1 | `swfmotdlib` | `LIB-swfmotd` | `swfscramdlib` | - |
 | 1 | `swfscramclib` | `LIBS-scram/swfscramclib` | `sysmmlib` | `swffrmlib` |
 | 1 | `sysclistlib` | `LIB-sys/sysclistlib` | `swfgenlib`, `sysmmlib` | `sysmntlib`, `sysprclib` |
@@ -121,6 +121,7 @@ base      def/global (H-global)   def/syslib (LIB-sys root)  (headers only)
 | 1 | `sysloglib` | `LIB-sys/sysloglib` | `swfgenlib` | - |
 | 1 | `systmlib` | `LIB-sys/systmlib` | `swfgenlib` | `tracelib` |
 | 1 | `unobf` | `LIBS-unobf` | `swfscramdlib`, `sysmmlib` | - |
+| 1 | `uuidv4` | `LIB-uuidv4` | `sysrandlib` | - |
 | 2 | `sysmntlib` | `LIB-sys/sysmntlib` | `sysclistlib` | - |
 | 2 | `tracelib` | `LIB-sys/tracelib` | `sysenvlib`, `syserrlib`, `systmlib`, `sysmmlib` | `swfavllib`, `swfquelib`, `swfregexplib`, `swfxmlstrlib`, `sysuglib` |
 | 3 | `swfavllib` | `LIB-swfavllib` | `tracelib` | - |
